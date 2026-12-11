@@ -48,3 +48,7 @@ build/
 .sudo_as_admin_successful
 .config/
 .руна/
+
+# Generated release artifacts (built by GitHub Actions)
+сборка/Лексус-установщик.exe
+vscode-leksika/*.vsix
