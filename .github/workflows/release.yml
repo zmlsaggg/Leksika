@@ -149,7 +149,7 @@ jobs:
           git push origin "$GITHUB_SHA:refs/tags/nightly" --force
           # Метку «последний выпуск» ночная сборка не забирает: иначе на странице
           # релизов «последней» оказывается движущаяся nightly, а не версия.
-          gh release edit nightly --title 'Leksika — актуальная сборка' --notes "$notes" --draft=false --prerelease=false
+          gh release edit nightly --title 'Leksika — актуальная сборка' --notes "$notes" --draft=false --prerelease=true
 
   # Один комплект для PR, обновляемой сборки main и версионных релизов.
   native-packages:
