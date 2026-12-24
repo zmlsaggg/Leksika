@@ -11,8 +11,8 @@
   --текст: #eef0f5;
   --текст-2: #a3a9b8;
   --текст-3: #6c7385;
-  --акцент: #7c8cff;
-  --акцент-мягкий: rgba(124, 140, 255, 0.14);
+  --акцент: #8bb4ff;
+  --акцент-мягкий: rgba(139, 180, 255, 0.14);
   --акцент-текст: #0a0b14;
   --успех: #5fd6a4;
   --ошибка: #ff7f8f;
@@ -34,7 +34,7 @@ body.pg-страница {
   line-height: 1.6;
   color: var(--текст);
   background:
-    radial-gradient(1200px 600px at 50% -10%, rgba(124, 140, 255, 0.16), transparent 70%),
+    radial-gradient(1200px 600px at 50% -10%, rgba(139, 180, 255, 0.16), transparent 70%),
     radial-gradient(800px 500px at 100% 30%, rgba(95, 214, 164, 0.05), transparent 70%),
     var(--фон);
   background-attachment: fixed;
@@ -71,7 +71,7 @@ body.pg-страница :focus-visible { outline: 2px solid var(--акцент)
 .pg-логотип { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -0.01em; }
 .pg-знак {
   display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 8px;
-  background: linear-gradient(135deg, #8fa0ff, #5b6cf0); color: #fff; font-size: 14px; font-weight: 700;
+  background: linear-gradient(135deg, #b9d0ff, #5b8fe0); color: #fff; font-size: 14px; font-weight: 700;
 }
 .pg-меню { display: flex; gap: 4px; }
 .pg-меню a {
@@ -88,21 +88,21 @@ body.pg-страница :focus-visible { outline: 2px solid var(--акцент)
 .авторизация { display: inline-flex; align-items: center; }
 
 /* ---------- вступление ---------- */
-.страница { padding: 36px 0 8px; }
-.pg-вступление { max-width: 720px; margin-bottom: 24px; }
+.страница { padding: 22px 0 4px; }
+.pg-вступление { max-width: 960px; margin-bottom: 18px; }
 .pg-метка {
-  margin: 0 0 14px; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; color: var(--акцент);
+  margin: 0 0 8px; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; color: var(--акцент);
 }
 h1 {
   margin: 0; font-size: clamp(30px, 3.8vw, 44px); line-height: 1.08; font-weight: 600; letter-spacing: -0.03em;
 }
 h1 em {
   font-style: normal;
-  background: linear-gradient(100deg, #c4ccff 0%, #7c8cff 45%, #5fd6a4 100%);
+  background: linear-gradient(100deg, #d4e4ff 0%, #8bb4ff 45%, #5fd6a4 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
-.pg-лид { margin: 14px 0 0; font-size: 15px; color: var(--текст-2); max-width: 60ch; }
-.pg-лид a { color: var(--акцент); border-bottom: 1px solid rgba(124, 140, 255, 0.35); }
+.pg-лид { margin: 10px 0 0; font-size: 15px; color: var(--текст-2); max-width: 60ch; }
+.pg-лид a { color: var(--акцент); border-bottom: 1px solid rgba(139, 180, 255, 0.35); }
 
 /* ---------- карточка редактора ---------- */
 .карточка {
@@ -113,7 +113,7 @@ h1 em {
   overflow: hidden;
 }
 .pg-карточка {
-  display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 }
 
 .панель-редактора { display: flex; flex-direction: column; gap: 14px; padding: 18px; min-width: 0; }
@@ -129,7 +129,7 @@ h1 em {
 .pg-точка { width: 8px; height: 8px; border-radius: 50%; background: var(--успех); box-shadow: 0 0 0 4px rgba(95, 214, 164, 0.12); }
 .pg-тег {
   margin-left: 4px; font-family: var(--шрифт); font-size: 11px; padding: 2px 8px; border-radius: 999px;
-  background: var(--акцент-мягкий); color: var(--акцент); border: 1px solid rgba(124, 140, 255, 0.25);
+  background: var(--акцент-мягкий); color: var(--акцент); border: 1px solid rgba(139, 180, 255, 0.25);
 }
 
 .действия { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -177,7 +177,7 @@ textarea, input[type="text"], input[type="password"], select {
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 textarea:focus, input:focus, select:focus {
-  outline: none; border-color: rgba(124, 140, 255, 0.6); box-shadow: 0 0 0 4px var(--акцент-мягкий);
+  outline: none; border-color: rgba(139, 180, 255, 0.6); box-shadow: 0 0 0 4px var(--акцент-мягкий);
 }
 select option { background: var(--поверхность); }
 
@@ -214,7 +214,7 @@ select option { background: var(--поверхность); }
 }
 #вывод { color: var(--текст); }
 .анимация-кадр {
-  font-size: 9px !important; line-height: 1 !important; letter-spacing: 0; white-space: pre !important;
+  font-size: 8px !important; line-height: 8px !important; letter-spacing: 0; white-space: pre !important;
   font-variant-ligatures: none; color: #dfe3ee !important;
 }
 
@@ -227,7 +227,7 @@ select option { background: var(--поверхность); }
 .ниже-заголовок > span { font-size: 12px; font-weight: 600; letter-spacing: 0.12em; color: var(--акцент); }
 .ниже-заголовок h2 { margin: 8px 0 6px; font-size: 26px; font-weight: 600; letter-spacing: -0.02em; }
 .ниже-заголовок p { margin: 0; color: var(--текст-2); max-width: 70ch; }
-.ниже-заголовок a { color: var(--акцент); border-bottom: 1px solid rgba(124, 140, 255, 0.35); }
+.ниже-заголовок a { color: var(--акцент); border-bottom: 1px solid rgba(139, 180, 255, 0.35); }
 
 .безопасность, .ограничения, .доп-панель {
   background: var(--поверхность); border: 1px solid var(--граница); border-radius: var(--радиус);
@@ -287,7 +287,7 @@ select option { background: var(--поверхность); }
 .ai-code-intro p { margin: 2px 0 0; color: var(--текст-3); font-size: 13.5px; }
 .ai-avatar {
   flex: none; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center;
-  background: linear-gradient(135deg, #8fa0ff, #5b6cf0); color: #fff; font-weight: 700;
+  background: linear-gradient(135deg, #b9d0ff, #5b8fe0); color: #fff; font-weight: 700;
 }
 #ии-применить[hidden] { display: none; }
 
@@ -314,12 +314,12 @@ select option { background: var(--поверхность); }
   flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
   font-size: 12px; font-weight: 600; background: var(--поверхность-2); color: var(--текст-2); border: 1px solid var(--граница);
 }
-.ai-message-assistant .ai-message-avatar { background: linear-gradient(135deg, #8fa0ff, #5b6cf0); color: #fff; border-color: transparent; }
+.ai-message-assistant .ai-message-avatar { background: linear-gradient(135deg, #b9d0ff, #5b8fe0); color: #fff; border-color: transparent; }
 .ai-message-body {
   max-width: 78%; padding: 10px 14px; border-radius: 14px; background: var(--поверхность);
   border: 1px solid var(--граница); font-size: 14px; line-height: 1.6; white-space: pre-wrap; word-break: break-word;
 }
-.ai-message-user .ai-message-body { background: var(--акцент-мягкий); border-color: rgba(124, 140, 255, 0.25); }
+.ai-message-user .ai-message-body { background: var(--акцент-мягкий); border-color: rgba(139, 180, 255, 0.25); }
 .ai-chat-composer {
   display: flex; align-items: flex-end; gap: 8px; padding: 12px; border-top: 1px solid var(--граница); background: var(--поверхность);
 }

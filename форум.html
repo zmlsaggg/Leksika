@@ -50,10 +50,15 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="оформление.css?v=1">
 </head>
 <body class="форум-страница раздел-страница"><div class="фон-сайта" aria-hidden="true"><picture><source media="(prefers-reduced-motion: reduce)" srcset="фон-сайта-статичный.webp"><img src="фон-анимация.gif" alt="" width="360" height="360"></picture></div>
 <main class="полотно сообщество форум" data-сообщество="темы">
-  <nav class="раздел-навигация"><a class="раздел-логотип" href="index.html"><span>Л</span> Лексика<i>.</i></a><div><a href="index.html">Главная</a><a href="игры.html">Игры и программы</a><a href="playground.html">Песочница</a><a href="примеры.html">Примеры</a><a href="статьи.html">Статьи</a><a href="о-проекте.html">О проекте</a><a href="контакты.html">Контакты</a></div><div id="авторизация" class="авторизация" aria-label="Учётная запись"></div></nav>
+  <nav class="общая-шапка" aria-label="Разделы сайта">
+    <a class="общий-логотип" href="index.html" aria-label="Лексика — главная"><span>Л</span>Лексика<i>.</i></a>
+    <div class="общее-меню"><a href="playground.html">Песочница</a><a href="примеры.html">Примеры</a><a href="игры.html">Игры и программы</a><a href="статьи.html">Статьи</a><a href="форум.html" aria-current="page">Форум</a><a href="о-проекте.html">О проекте</a><a href="контакты.html">Контакты</a></div>
+    <div id="авторизация" class="авторизация" aria-label="Учётная запись"></div>
+  </nav>
   <header class="форум-шапка"><div><span class="форум-метка">СООБЩЕСТВО ЛЕКСИКИ</span><h1>Место для идей<br><em>и разговоров.</em></h1><p>Делитесь находками, задавайте вопросы и обсуждайте язык вместе.</p><a class="форум-к-примеру" href="#новая-тема">＋ Создать тему</a></div><div class="форум-символ" aria-hidden="true"><span>«</span><span>»</span></div></header>
   <div class="форум-сетка">
     <section class="форум-лента" aria-labelledby="темы-заголовок"><div class="форум-секция-шапка"><div><span class="форум-метка">ОБСУЖДЕНИЯ</span><h2 id="темы-заголовок">Свежие темы</h2></div><span class="форум-бейдж">Сообщество</span></div><div id="результат-загрузки" role="status" aria-live="polite"></div><div id="публикации"></div></section>
