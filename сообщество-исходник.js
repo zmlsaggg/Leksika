@@ -23,14 +23,48 @@ function showAuth() {
   auth.append(label, button);
   if (user) { const profile = element("a", "Профиль"); profile.href = "профиль.html"; auth.append(profile); }
 }
+// Разделы форума и состояние ленты (Reddit-подобный вид).
+const РАЗДЕЛЫ = ['Объявления', 'Общение', 'Язык и синтаксис', 'Движок Лексус', 'Помощь', 'Показываем работы', 'Флудилка'];
+let активныйРаздел = 'Все';
+let сортировка = 'new';
+function applyView() {
+  const list = document.getElementById('публикации');
+  if (!list || !page || page.dataset.сообщество !== 'темы') return;
+  const cards = [...list.querySelectorAll('.форум-пост')];
+  cards.sort((a, b) => сортировка === 'top'
+    ? (Number(b.dataset.счёт) - Number(a.dataset.счёт)) || (Number(b.dataset.время) - Number(a.dataset.время))
+    : Number(b.dataset.время) - Number(a.dataset.время));
+  for (const card of cards) list.append(card);
+  for (const card of cards) card.hidden = активныйРаздел !== 'Все' && card.dataset.раздел !== активныйРаздел;
+  document.querySelectorAll('[data-раздел-кнопка]').forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.разделКнопка === активныйРаздел)));
+  const visible = cards.filter(card => !card.hidden).length;
+  const status = document.getElementById('результат-загрузки');
+  if (status && cards.length && !visible) status.textContent = 'В этом разделе пока нет тем.';
+}
+function buildSidebar() {
+  const box = document.getElementById('разделы-список');
+  if (!box) return;
+  box.replaceChildren();
+  for (const name of ['Все', ...РАЗДЕЛЫ]) {
+    const item = element('li', '');
+    const button = element('button', name === 'Все' ? 'Все разделы' : name);
+    button.type = 'button';
+    button.dataset.разделКнопка = name;
+    button.setAttribute('aria-pressed', String(name === активныйРаздел));
+    button.addEventListener('click', () => { активныйРаздел = name; applyView(); });
+    item.append(button); box.append(item);
+  }
+}
 // Каждая тема имеет независимую оценку и список ответов.
 function topicActions(card, row, initial) {
   let mine = initial?.моя || 0;
-  const actions = element('div', ''); actions.className = 'форум-действия';
-  const up = element('button', '♡ Нравится'); const down = element('button', '↓ Не нравится');
+  const actions = element('div', ''); actions.className = 'форум-голоса';
+  const bar = element('div', ''); bar.className = 'форум-панель';
+  const up = element('button', '▲'); const down = element('button', '▼');
+  up.setAttribute('aria-label', 'Нравится'); down.setAttribute('aria-label', 'Не нравится');
   const score = element('strong', String(initial?.счёт ?? '—')); score.className = 'форум-оценка';
   score.setAttribute('aria-label', 'Оценка темы');
-  const replies = element('button', 'Комментарии ↘');
+  const replies = element('button', 'Комментарии');
   for (const button of [up, down, replies]) button.type = 'button';
   const errors = element('p', ''); errors.className = 'форум-ошибка'; errors.setAttribute('role', 'status');
   function paint() { up.setAttribute('aria-pressed', String(mine === 1)); down.setAttribute('aria-pressed', String(mine === -1)); }
@@ -82,7 +116,7 @@ function topicActions(card, row, initial) {
     } catch (_) { replyStatus.textContent = 'Не удалось отправить комментарий.'; }
     finally { submit.disabled = false; }
   });
-  actions.append(up, score, down, replies); card.append(actions, errors, area);
+  actions.append(up, score, down); bar.append(replies); card.append(actions, bar, errors, area);
 }
 async function load() {
   if (!page) return;
@@ -123,7 +157,10 @@ async function load() {
   list.replaceChildren();
   if (!data.length) list.append(element('p', 'Пока нет публикаций.'));
   for (const row of data) {
-    const card = element('article', ''); card.className = program ? 'публикация карточка-игры' : 'публикация';
+    const card = element('article', ''); card.className = program ? 'публикация карточка-игры' : 'публикация форум-пост';
+    card.dataset.счёт = String(ratings.get(row.id)?.счёт ?? 0);
+    card.dataset.время = String(Date.parse(row.создано) || 0);
+    card.dataset.раздел = program ? '' : (row.раздел || 'Общение');
     if (program) {
       card.dataset.категория = 'пользовательские';
       const active = document.querySelector('[data-фильтр][aria-pressed="true"]');
@@ -131,9 +168,15 @@ async function load() {
       const tag = element('div', 'ОТ СООБЩЕСТВА / .LEK'); tag.className = 'карточка-игры-верх'; card.append(tag);
       const icon = element('div', '⌘'); icon.className = 'игровой-символ'; icon.setAttribute('aria-hidden', 'true'); card.append(icon);
     }
-    card.append(element('h3', row.название));
-    const meta = element('p', 'Автор: ' + row.автор.slice(0, 8) + ' · ' + new Date(row.создано).toLocaleDateString('ru-RU'));
-    card.append(meta);
+    const title = element('h3', row.название);
+    const meta = element('p', (program ? 'Автор: ' : 'Участник ') + row.автор.slice(0, 8) + ' · ' + new Date(row.создано).toLocaleDateString('ru-RU'));
+    meta.className = 'форум-мета';
+    if (program) card.append(title, meta);
+    else {
+      const chip = element('span', row.раздел || 'Общение'); chip.className = 'форум-раздел';
+      meta.prepend(chip, ' ');
+      card.append(meta, title);
+    }
     if (program) {
       const details = document.createElement('details'); const summary = element('summary', 'Посмотреть исходник'); const pre = element('pre', row.исходник); details.append(summary, pre); card.append(details);
       const link = element('a', 'Скачать .lek ↓');
@@ -150,6 +193,7 @@ async function load() {
     }
     list.append(card);
   }
+  applyView();
 }
 if (page && page.dataset.сообщество !== 'профиль') {
   const form = document.getElementById('форма-публикации');
@@ -168,13 +212,20 @@ if (page && page.dataset.сообщество !== 'профиль') {
     if (!title || !content.trim() || (program && new TextEncoder().encode(content).length > 32768)) { message('Заполните название и текст; исходник — не более 32 КБ.'); return; }
     const submit = form.querySelector('button[type=submit]'); submit.disabled = true;
     try {
-      const row = program ? {автор:user.id, название:title, исходник:content} : {автор:user.id, название:title, текст:content};
+      const раздел = document.getElementById('раздел-публикации');
+      const row = program ? {автор:user.id, название:title, исходник:content} : {автор:user.id, название:title, текст:content, раздел: раздел ? раздел.value : 'Общение'};
       const {error} = await db.from(program ? 'программы' : 'темы').insert(row);
       if (error) { message('Не удалось опубликовать: проверьте настройку базы и размер текста.'); return; }
       form.reset(); await load(); message('Опубликовано.');
     } catch (_) { message('Не удалось связаться с Supabase.'); } finally { submit.disabled = false; }
   });
 }
+buildSidebar();
+document.querySelectorAll('[data-сорт]').forEach(button => button.addEventListener('click', () => {
+  сортировка = button.dataset.сорт;
+  document.querySelectorAll('[data-сорт]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+  applyView();
+}));
 db.auth.onAuthStateChange((_event, session) => {
   user = session?.user || null; showAuth();
   // Запросы к Supabase нельзя ожидать внутри callback блокировки сессии.

@@ -69,3 +69,103 @@
 .итог-игры button { padding: 10px 14px; border: 1px solid #5376a5; border-radius: 10px; background: #385b8a; color: #fff; font: inherit; cursor: pointer; }
 .итог-игры button:last-child { background: #202a39; }
 [hidden] { display: none !important; }
+
+/* ===== Форум в Reddit-подобном виде: разделы слева, лента тем с голосами, создание справа ===== */
+.форум [hidden] { display: none !important; }
+.форум .форум-каркас {
+  display: grid; grid-template-columns: 224px minmax(0, 1fr) 300px; gap: 20px; align-items: start;
+  width: min(1220px, calc(100% - 32px)); margin: 20px auto 48px;
+}
+.форум .форум-меню, .форум .форум-создание, .форум .форум-полоса {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .055), rgba(255, 255, 255, .012)), var(--стекло);
+  -webkit-backdrop-filter: blur(16px) saturate(150%); backdrop-filter: blur(16px) saturate(150%);
+  border: 1px solid var(--рамка); border-radius: 16px;
+}
+.форум .форум-меню { position: sticky; top: 92px; padding: 16px 12px; }
+.форум .форум-метка { margin: 6px 10px 8px; font-size: 11px; letter-spacing: .12em; color: var(--текст-3); font-weight: 650; }
+.форум .форум-разделы { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 2px; }
+.форум .форум-разделы button {
+  width: 100%; text-align: left; padding: 8px 10px; border: 0; border-radius: 10px;
+  background: transparent; color: var(--текст-2); font: inherit; font-size: 14px; cursor: pointer;
+}
+.форум .форум-разделы button:hover { background: rgba(255, 255, 255, .05); color: var(--текст); }
+.форум .форум-разделы button[aria-pressed="true"] { background: var(--акцент-мягкий); color: var(--текст); box-shadow: inset 0 0 0 1px rgba(139, 180, 255, .25); }
+.форум .форум-правила { margin: 0; padding: 0 10px 0 28px; color: var(--текст-2); font-size: 13px; line-height: 1.55; }
+.форум .форум-правила li { margin: 4px 0; }
+
+.форум .форум-лента { min-width: 0; }
+.форум .форум-полоса {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  padding: 16px 20px; margin-bottom: 12px;
+}
+.форум .форум-полоса h1 { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -.02em; }
+.форум .форум-полоса p { margin: 4px 0 0; font-size: 13.5px; color: var(--текст-2); }
+.форум .форум-сорт { display: flex; gap: 4px; padding: 3px; border-radius: 10px; background: rgba(255, 255, 255, .05); }
+.форум .форум-сорт button {
+  padding: 6px 12px; border: 0; border-radius: 8px; background: transparent; color: var(--текст-2); font: inherit; font-size: 13px; cursor: pointer;
+}
+.форум .форум-сорт button[aria-pressed="true"] { background: var(--акцент-мягкий); color: var(--текст); }
+.форум .форум-статус { min-height: 1.2em; margin: 6px 4px; font-size: 13px; color: var(--текст-3); }
+
+.форум .форум-посты { display: grid; gap: 10px; }
+.форум .форум-пост {
+  display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 12px; align-items: start;
+  padding: 14px 18px 12px 10px; margin: 0; border: 1px solid var(--рамка); border-radius: 14px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .045), rgba(255, 255, 255, .01)), var(--стекло);
+  transition: border-color .18s ease, background .18s ease;
+}
+.форум .форум-пост:hover { border-color: rgba(139, 180, 255, .3); }
+.форум .форум-пост > * { grid-column: 2; min-width: 0; margin: 0; }
+.форум .форум-пост > .форум-голоса {
+  grid-column: 1; grid-row: 1 / -1; display: flex; flex-direction: column; align-items: center; gap: 2px; padding-top: 2px;
+}
+.форум .форум-голоса button {
+  width: 32px; height: 26px; border: 0; border-radius: 8px; background: transparent; color: var(--текст-3); cursor: pointer; font-size: 12px;
+}
+.форум .форум-голоса button:hover { background: rgba(255, 255, 255, .06); color: var(--текст); }
+.форум .форум-голоса button[aria-pressed="true"] { color: var(--акцент); background: var(--акцент-мягкий); }
+.форум .форум-голоса button:disabled { opacity: .5; cursor: default; }
+.форум .форум-оценка { font-size: 13px; font-weight: 700; color: var(--текст); font-variant-numeric: tabular-nums; }
+.форум .форум-мета { font-size: 12.5px; color: var(--текст-3); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.форум .форум-раздел {
+  padding: 2px 8px; border-radius: 6px; background: var(--акцент-мягкий); color: var(--акцент); font-weight: 600; font-size: 12px;
+}
+.форум .форум-пост h3 { margin: 6px 0 6px; font-size: 17px; line-height: 1.35; font-weight: 650; letter-spacing: -.01em; color: var(--текст); }
+.форум .форум-пост > p:not(.форум-мета):not(.форум-ошибка) { font-size: 14px; line-height: 1.6; color: var(--текст-2); white-space: pre-wrap; overflow-wrap: anywhere; }
+.форум .форум-панель { display: flex; gap: 6px; margin-top: 8px; }
+.форум .форум-панель button, .форум .форум-пост > button {
+  padding: 5px 10px; border: 0; border-radius: 8px; background: transparent; color: var(--текст-3); font: inherit; font-size: 12.5px; cursor: pointer;
+}
+.форум .форум-панель button:hover, .форум .форум-пост > button:hover { background: rgba(255, 255, 255, .06); color: var(--текст); }
+.форум .форум-ошибка { font-size: 13px; color: #ff9aa8; }
+.форум .форум-ответы { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--рамка); }
+
+.форум .форум-справа { position: sticky; top: 92px; }
+.форум .форум-создание { padding: 18px; }
+.форум .форум-создание h2 { margin: 0 0 12px; font-size: 16px; font-weight: 700; }
+.форум .форум-создание label { display: grid; gap: 6px; margin-bottom: 12px; font-size: 13px; color: var(--текст-2); }
+.форум .форум-создание input, .форум .форум-создание select, .форум .форум-создание textarea {
+  width: 100%; font: inherit; font-size: 14px; color: var(--текст); padding: 9px 11px;
+  background: rgba(8, 10, 16, .6); border: 1px solid var(--рамка); border-radius: 10px;
+}
+.форум .форум-создание textarea { resize: vertical; min-height: 110px; }
+.форум .форум-создание input:focus, .форум .форум-создание select:focus, .форум .форум-создание textarea:focus { outline: none; border-color: rgba(139, 180, 255, .5); box-shadow: 0 0 0 3px rgba(139, 180, 255, .12); }
+.форум .форум-кнопка {
+  width: 100%; padding: 10px 14px; border: 0; border-radius: 10px; background: var(--акцент); color: #0b0d12; font: inherit; font-weight: 650; font-size: 14px; cursor: pointer;
+}
+.форум .форум-кнопка:hover { filter: brightness(1.06); }
+.форум .форум-создание small { display: block; margin-top: 10px; color: var(--текст-3); font-size: 12.5px; }
+.форум .форум-создание #статус-сообщества { font-size: 13px; color: var(--акцент); min-height: 1em; }
+
+@media (max-width: 1080px) {
+  .форум .форум-каркас { grid-template-columns: 1fr; }
+  .форум .форум-меню, .форум .форум-справа { position: static; }
+  .форум .форум-разделы { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  .форум .форум-справа { order: -1; }
+}
+
+.форум .форум-лента { border: 0; background: none; padding: 0; }
+.форум .форум-полоса h1, .форум .форум-полоса p { margin-left: 0; padding-left: 0; text-indent: 0; }
+.форум .форум-полоса h1::before, .форум .форум-полоса h1::after { content: none; display: none; }
+
+.форум .форум-пост { align-content: start; }

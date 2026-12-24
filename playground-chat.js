@@ -23,7 +23,7 @@
     row.className = "ai-message ai-message-" + message.role;
     const avatar = document.createElement("div");
     avatar.className = "ai-message-avatar";
-    avatar.textContent = message.role === "assistant" ? "Л" : "Вы";
+    if (message.role === "assistant") { const знак = document.createElement("img"); знак.src = "значки/знак-синий.png"; знак.alt = ""; знак.width = 22; знак.height = 22; avatar.replaceChildren(знак); } else { avatar.textContent = "Вы"; }
     const body = document.createElement("div");
     body.className = "ai-message-body";
     const parts = String(message.content).split(/(```[a-zA-Z]*\n[\s\S]*?\n```)/g);

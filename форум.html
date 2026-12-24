@@ -8,8 +8,8 @@
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#0d0f13">
   <link rel="canonical" href="https://leksika.gleeze.com/форум.html">
-  <link rel="icon" href="значки/Лексика.ico" sizes="any">
-  <link rel="apple-touch-icon" href="значки/знак.png">
+  <link rel="icon" href="значки/знак-синий.png" type="image/png">
+  <link rel="apple-touch-icon" href="значки/знак-синий.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Лексика">
   <meta property="og:locale" content="ru_RU">
@@ -24,7 +24,7 @@
   <meta name="twitter:title" content="Форум — Лексика">
   <meta name="twitter:description" content="Обсуждения русского языка программирования Лексика: вопросы, идеи и находки сообщества.">
   <meta name="twitter:image" content="https://leksika.gleeze.com/значки/Лексика.png">
-  <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="сообщество.css?v=3"><link rel="stylesheet" href="разделы.css?v=1">
+  <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="сообщество.css?v=4"><link rel="stylesheet" href="разделы.css?v=1">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -55,16 +55,55 @@
 <body class="форум-страница раздел-страница"><div class="фон-сайта" aria-hidden="true"><picture><source media="(prefers-reduced-motion: reduce)" srcset="фон-сайта-статичный.webp"><img src="фон-анимация.gif" alt="" width="360" height="360"></picture></div>
 <main class="полотно сообщество форум" data-сообщество="темы">
   <nav class="общая-шапка" aria-label="Разделы сайта">
-    <a class="общий-логотип" href="index.html" aria-label="Лексика — главная"><span>Л</span>Лексика<i>.</i></a>
+    <a class="общий-логотип" href="index.html" aria-label="Лексика — главная"><img class="общий-знак" src="значки/знак-синий.png" alt="" width="28" height="28" decoding="async">Лексика<i>.</i></a>
     <div class="общее-меню"><a href="playground.html">Песочница</a><a href="примеры.html">Примеры</a><a href="игры.html">Игры и программы</a><a href="статьи.html">Статьи</a><a href="форум.html" aria-current="page">Форум</a><a href="о-проекте.html">О проекте</a><a href="контакты.html">Контакты</a></div>
     <div id="авторизация" class="авторизация" aria-label="Учётная запись"></div>
   </nav>
-  <header class="форум-шапка"><div><span class="форум-метка">СООБЩЕСТВО ЛЕКСИКИ</span><h1>Место для идей<br><em>и разговоров.</em></h1><p>Делитесь находками, задавайте вопросы и обсуждайте язык вместе.</p><a class="форум-к-примеру" href="#новая-тема">＋ Создать тему</a></div><div class="форум-символ" aria-hidden="true"><span>«</span><span>»</span></div></header>
-  <div class="форум-сетка">
-    <section class="форум-лента" aria-labelledby="темы-заголовок"><div class="форум-секция-шапка"><div><span class="форум-метка">ОБСУЖДЕНИЯ</span><h2 id="темы-заголовок">Свежие темы</h2></div><span class="форум-бейдж">Сообщество</span></div><div id="результат-загрузки" role="status" aria-live="polite"></div><div id="публикации"></div></section>
-    <aside><section class="форум-создание" id="новая-тема"><span class="форум-метка">ВАША ОЧЕРЕДЬ</span><h2>Новая тема</h2><p>Есть вопрос или идея? Начните разговор.</p>
-      <form id="форма-публикации"><label>Название <input id="название-публикации" maxlength="100" placeholder="О чём хотите поговорить?" required></label><label>Сообщение <textarea id="текст-публикации" maxlength="5000" rows="6" placeholder="Напишите подробнее…" required></textarea></label><button type="submit">Опубликовать тему <span aria-hidden="true">↗</span></button></form>
-      <p id="статус-сообщества" role="status" aria-live="polite"></p><small>Для публикации нужен вход через GitHub.</small>
-    </section><section class="форум-подсказка"><b>✦ &nbsp;Давайте общаться</b><p>Будьте доброжелательны, делитесь опытом и не бойтесь задавать вопросы.</p></section></aside>
+  <div class="форум-каркас">
+    <aside class="форум-меню" aria-label="Разделы форума">
+      <p class="форум-метка">РАЗДЕЛЫ</p>
+      <ul id="разделы-список" class="форум-разделы"></ul>
+      <p class="форум-метка">ПРАВИЛА</p>
+      <ol class="форум-правила">
+        <li>Пишите по делу и уважительно.</li>
+        <li>Не публикуйте пароли, ключи и личные данные.</li>
+        <li>Чужие программы — с указанием автора.</li>
+        <li>Офтоп — в «Флудилке».</li>
+      </ol>
+    </aside>
+    <section class="форум-лента" aria-labelledby="темы-заголовок">
+      <header class="форум-полоса">
+        <div><h1 id="темы-заголовок">Форум Лексики</h1><p>Язык, движок, проекты и вопросы сообщества.</p></div>
+        <div class="форум-сорт" role="group" aria-label="Сортировка">
+          <button type="button" data-сорт="new" aria-pressed="true">Новые</button>
+          <button type="button" data-сорт="top" aria-pressed="false">Лучшие</button>
+        </div>
+      </header>
+      <p id="результат-загрузки" class="форум-статус" role="status" aria-live="polite"></p>
+      <div id="публикации" class="форум-посты"></div>
+    </section>
+    <aside class="форум-справа" aria-label="Новая тема">
+      <section class="форум-создание" id="новая-тема">
+        <h2>Новая тема</h2>
+        <form id="форма-публикации">
+          <label>Раздел
+            <select id="раздел-публикации">
+              <option>Общение</option>
+              <option>Объявления</option>
+              <option>Язык и синтаксис</option>
+              <option>Движок Лексус</option>
+              <option>Помощь</option>
+              <option>Показываем работы</option>
+              <option>Флудилка</option>
+            </select>
+          </label>
+          <label>Название <input id="название-публикации" maxlength="100" placeholder="О чём хотите поговорить?" required></label>
+          <label>Сообщение <textarea id="текст-публикации" rows="5" maxlength="5000" placeholder="Текст темы…" required></textarea></label>
+          <button type="submit" class="форум-кнопка">Опубликовать</button>
+        </form>
+        <p id="статус-сообщества" role="status" aria-live="polite"></p>
+        <small>Для публикации нужен вход через GitHub.</small>
+      </section>
+    </aside>
   </div>
 <footer class="раздел-подвал"><span>ЛЕКСИКА / СООБЩЕСТВО</span><div class="подвал-ссылки"><a href="index.html">Главная ↗</a><a href="статьи.html">Статьи ↗</a><a href="о-проекте.html">О проекте ↗</a><a href="контакты.html">Контакты ↗</a></div></footer></main><script src="сообщество-сборка.js?v=3" defer></script></body></html>

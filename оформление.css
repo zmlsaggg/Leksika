@@ -47,10 +47,11 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
   font-size: 17px; font-weight: 650; letter-spacing: -.02em; color: var(--текст); white-space: nowrap;
 }
 .общий-логотип:hover { color: var(--текст); text-decoration: none; }
-.общий-логотип > span {
-  display: grid; place-items: center; width: 28px; height: 28px; border-radius: 9px;
-  background: linear-gradient(135deg, #b9d0ff, #5b8fe0); color: #0b0d12; font-size: 14px; font-weight: 800;
+.общий-знак {
+  display: block; flex: none; width: 28px; height: 28px; border-radius: 8px;
+  box-shadow: 0 0 0 1px rgba(139, 180, 255, .28), 0 6px 18px -8px rgba(139, 180, 255, .55);
 }
+.слово-знак .общий-знак, .раздел-логотип .общий-знак { width: 31px; height: 31px; border-radius: 9px; }
 .общий-логотип i { font-style: normal; color: var(--акцент); margin-left: -6px; }
 .общее-меню {
   display: flex; gap: 2px; min-width: 0; overflow-x: auto; scrollbar-width: none;
@@ -84,3 +85,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
   backdrop-filter: blur(16px) saturate(150%);
   border-color: var(--рамка);
 }
+
+/* На средних ширинах пункты меню чуть компактнее, чтобы «Контакты» не обрезались. */
+@media (max-width: 1360px) { .общее-меню a { padding: 7px 9px; font-size: 13.5px; } }
