@@ -6,6 +6,7 @@
 
 - Official website: https://leksika.gleeze.com/
 - Browser playground: https://leksika.gleeze.com/playground.html
+- Examples catalog (15 programs): https://leksika.gleeze.com/примеры.html
 - Public project repository: https://github.com/zmlsaggg/Leksika
 - Development repository: https://github.com/zmlsaggg/Leksikadev
 

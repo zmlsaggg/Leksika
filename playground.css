@@ -347,12 +347,17 @@ select option { background: var(--поверхность); }
   .pg-карточка { grid-template-columns: 1fr; }
   .вывод-панель { border-left: 0; border-top: 1px solid var(--граница); }
   .ниже-редактора { grid-template-columns: 1fr; }
-  .pg-меню { display: none; }
+  .pg-верх { flex-wrap: wrap; row-gap: 6px; }
+  .pg-меню { order: 3; width: 100%; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+  .pg-меню::-webkit-scrollbar { display: none; }
+  .pg-меню a { white-space: nowrap; }
+  .pg-верх-право { margin-left: auto; }
 }
 @media (max-width: 640px) {
   .pg-оболочка { padding: 0 16px; }
   .pg-верх { margin: 0 -16px; padding-left: 16px; padding-right: 16px; }
   .pg-вторичная { display: none; }
+  .pg-верх-право { margin-left: auto; }
   .страница { padding-top: 32px; }
   .ии-сетка, .ai-settings-grid, .ии-настройки { grid-template-columns: 1fr; }
   .ai-message-body { max-width: 88%; }
