@@ -13,6 +13,7 @@ const прочитать = файл => fs.readFileSync(path.join(КОРЕНЬ, �
 const страницы = [
   'index.html',
   'playground.html',
+  'примеры.html',
   'игры.html',
   'форум.html',
   'профиль.html',
