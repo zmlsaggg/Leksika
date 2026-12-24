@@ -31,7 +31,7 @@ const assert = require('node:assert/strict');
       assert.equal(await page.locator('#примеры .пример-карта').count(), 15);
       assert.equal(await page.locator('#примеры a[href^="playground.html?пример="]').count(), 15);
       await page.locator('#примеры a[href="playground.html?пример=цикл"]').click();
-      await page.waitForURL(/playground\.html\?пример=цикл/);
+      await page.waitForURL(url => decodeURIComponent(url.href).includes('playground.html?пример=цикл'));
       assert(await page.locator('#код').inputValue() !== '', 'Пример не загрузился по ссылке');
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'Примеры: горизонтальная прокрутка');
       await page.goto('http://127.0.0.1:8766/playground.html', {waitUntil: 'load'});
