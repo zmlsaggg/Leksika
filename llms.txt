@@ -2,6 +2,7 @@
 
 Сайт проекта: https://leksika.gleeze.com/
 Онлайн-песочница: https://leksika.gleeze.com/playground.html
+Каталог примеров (15 программ): https://leksika.gleeze.com/примеры.html
 Публичный репозиторий: https://github.com/zmlsaggg/Leksika
 Автор и сопровождающий: zmlsaggg, https://github.com/zmlsaggg
 О проекте: https://leksika.gleeze.com/о-проекте.html

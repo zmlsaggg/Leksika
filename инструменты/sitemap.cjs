@@ -23,6 +23,7 @@ const САЙТ = 'https://leksika.gleeze.com';
 const ПОРЯДОК = [
   { файл: 'index.html', адрес: `${САЙТ}/`, priority: '1.0', changefreq: 'weekly' },
   { файл: 'playground.html', priority: '0.9', changefreq: 'weekly' },
+  { файл: 'примеры.html', priority: '0.9', changefreq: 'weekly' },
   { файл: 'статьи.html', priority: '0.9', changefreq: 'weekly' },
   { файл: 'статьи/падежи-вместо-операторов.html', priority: '0.8', changefreq: 'monthly' },
   { файл: 'статьи/перенос-движка-с-python-на-c11.html', priority: '0.8', changefreq: 'monthly' },

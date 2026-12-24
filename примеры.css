@@ -1,0 +1,64 @@
+/* Страница примеров — тот же язык дизайна, что и песочница (playground.css). */
+
+.пр-вступление { max-width: 720px; margin-bottom: 36px; }
+
+.пр-сетка-блок { margin-bottom: 48px; }
+.пр-сетка {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px;
+}
+
+.пример-карта {
+  position: relative; display: flex; flex-direction: column; gap: 14px;
+  min-height: 150px; padding: 18px; border-radius: 14px;
+  background: linear-gradient(180deg, var(--поверхность) 0%, var(--фон-2) 100%);
+  border: 1px solid var(--граница);
+  transition: border-color 0.18s ease, transform 0.18s ease, background 0.18s ease;
+  overflow: hidden;
+}
+.пример-карта::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0;
+  background: radial-gradient(360px 160px at 0% 0%, rgba(124, 140, 255, 0.14), transparent 70%);
+  transition: opacity 0.2s ease;
+}
+.пример-карта:hover {
+  border-color: rgba(124, 140, 255, 0.35); transform: translateY(-2px); color: var(--текст);
+}
+.пример-карта:hover::before { opacity: 1; }
+
+.пример-карта b {
+  display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px;
+  background: var(--акцент-мягкий); color: var(--акцент); font-size: 16px; font-weight: 600;
+  font-family: var(--моно);
+}
+.пример-карта span {
+  font-size: 16px; font-weight: 600; letter-spacing: -0.01em; color: var(--текст);
+}
+.пример-карта i {
+  margin-top: auto; font-style: normal; font-size: 13px; color: var(--текст-3);
+  transition: color 0.18s ease;
+}
+.пример-карта:hover i { color: var(--акцент); }
+
+/* блок «как это работает» */
+.пр-подсказка {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; padding-bottom: 40px;
+}
+.пр-подсказка > div {
+  padding: 20px 22px; border-radius: 14px; background: var(--поверхность); border: 1px solid var(--граница);
+}
+.пр-подсказка strong { display: block; font-weight: 600; margin-bottom: 6px; }
+.пр-подсказка p { margin: 0; font-size: 14px; color: var(--текст-2); }
+.пр-подсказка a { color: var(--акцент); border-bottom: 1px solid rgba(124, 140, 255, 0.35); }
+
+@media (max-width: 800px) {
+  .пр-подсказка { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .пр-сетка { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .пример-карта { min-height: 130px; padding: 14px; }
+  .пример-карта span { font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .пример-карта, .пример-карта::before, .пример-карта i { transition: none; }
+  .пример-карта:hover { transform: none; }
+}
