@@ -22,6 +22,7 @@
 <p align="center">
   <a href="https://leksika.gleeze.com/">Сайт</a> ·
   <a href="https://leksika.gleeze.com/playground.html">Песочница</a> ·
+  <a href="https://leksika.gleeze.com/примеры.html">Примеры</a> ·
   <a href="https://leksika.gleeze.com/игры.html">Игры</a> ·
   <a href="https://leksika.gleeze.com/статьи.html">Статьи</a> ·
   <a href="https://leksika.gleeze.com/о-проекте.html">О проекте</a> ·
