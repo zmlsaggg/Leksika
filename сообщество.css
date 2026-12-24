@@ -30,7 +30,7 @@
 .форум .форум-шапка h1 em { color: #98bff5; font-style: normal; }
 .форум-шапка p { max-width: 470px; color: #a4b4c8; margin-bottom: 24px; }
 .форум-к-примеру { display: inline-block; background: #a9c9f8; color: #111d2e; font-weight: 750; font-size: 14px; padding: 10px 16px; border-radius: 10px; }
-.форум-символ { display: flex; transform: rotate(-12deg); color: #98bff5; opacity: .26; font: 800 clamp(100px, 16vw, 210px)/.7 Georgia, serif; }
+.форум-символ { display: flex; transform: rotate(-12deg); color: #98bff5; opacity: .26; font: 800 clamp(100px, 16vw, 210px)/.7 "Inter", "SF Pro Text", -apple-system, "Segoe UI", system-ui, sans-serif; }
 .форум-сетка { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 360px); gap: 20px; margin-top: 22px; align-items: start; }
 .форум .форум-лента, .форум .форум-создание, .форум .форум-подсказка { margin: 0; padding: 25px; border-color: #293343; background: #151a23; border-radius: 18px; }
 .форум .форум-подсказка { margin-top: 16px; background: #182231; }

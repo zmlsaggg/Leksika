@@ -110,8 +110,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="оформление.css?v=1">
 </head>
 <body class="pg-страница">
+<div class="фон-сайта" aria-hidden="true"><picture><source media="(prefers-reduced-motion: reduce)" srcset="фон-сайта-статичный.webp"><img src="фон-анимация.gif" alt="" width="360" height="360"></picture></div>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K3CSQK5W"
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <noscript><div><img src="https://mc.yandex.ru/watch/114225735"
@@ -120,20 +122,11 @@
 <a class="пропуск" href="#основное">Перейти к редактору</a>
 
 <div class="pg-оболочка">
-  <header class="pg-верх">
-    <a class="pg-логотип" href="index.html" aria-label="Лексика — главная"><span class="pg-знак" aria-hidden="true">Л</span> Лексика</a>
-    <nav class="pg-меню" aria-label="Разделы сайта">
-      <a href="примеры.html" class="pg-меню-активно" aria-current="page">Примеры</a>
-      <a href="игры.html">Игры</a>
-      <a href="статьи.html">Статьи</a>
-      <a href="форум.html">Форум</a>
-    </nav>
-    <div class="pg-верх-право">
-      <a class="pg-вторичная" href="документы/РУКОВОДСТВО.md">Документация</a>
-      <a class="pg-вторичная" href="https://github.com/zmlsaggg/Leksika" rel="noopener noreferrer">GitHub ↗</a>
-      <div id="авторизация" class="авторизация" aria-label="Учётная запись"></div>
-    </div>
-  </header>
+  <nav class="общая-шапка" aria-label="Разделы сайта">
+    <a class="общий-логотип" href="index.html" aria-label="Лексика — главная"><span>Л</span>Лексика<i>.</i></a>
+    <div class="общее-меню"><a href="playground.html" aria-current="page">Песочница</a><a href="примеры.html">Примеры</a><a href="игры.html">Игры и программы</a><a href="статьи.html">Статьи</a><a href="форум.html">Форум</a><a href="о-проекте.html">О проекте</a><a href="контакты.html">Контакты</a></div>
+    <div id="авторизация" class="авторизация" aria-label="Учётная запись"></div>
+  </nav>
 
   <main class="страница" id="основное">
     <section class="pg-вступление">
